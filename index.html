@@ -1,0 +1,537 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>سُلَّم الدخان</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* Layout: short intro → 4-step session tabs → board + sticky explanation panel → facilitator notes */
+:root{
+  --bg:#EDF1F2; --surface:#FFFFFF; --ink:#1C2830; --muted:#5A6870; --line:#D3DCDF;
+  --accent:#17707F; --accent-soft:#D6ECEF;
+  --ladder:#2F7D4A; --ladder-soft:#DDF0E3; --wood:#A86B34;
+  --smoke:#B23A55; --smoke-soft:#F7DDE3; --haze:#7D8990;
+  --t0:#7FB8C9; --t1:#E9A9C3; --t2:#E9C46A; --t3:#8FC79A; --t4:#F0A877; --t5:#9FB7E6; --t6:#C9A3D9;
+  --tile-ink:#1C2830;
+  --f-display:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12191D; --surface:#1B252B; --ink:#E6EDEF; --muted:#9AA9B0; --line:#2C3A41;
+  --accent:#5CC0CF; --accent-soft:#183A40;
+  --ladder:#6CCB8B; --ladder-soft:#173523; --wood:#D49A62;
+  --smoke:#F07A95; --smoke-soft:#3F1D26; --haze:#9AA7AE;
+  --t0:#2E6676; --t1:#7A3F58; --t2:#76622A; --t3:#3C6B46; --t4:#7F4F2E; --t5:#3E5585; --t6:#5E4470;
+  --tile-ink:#F1F5F6; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12191D; --surface:#1B252B; --ink:#E6EDEF; --muted:#9AA9B0; --line:#2C3A41;
+  --accent:#5CC0CF; --accent-soft:#183A40;
+  --ladder:#6CCB8B; --ladder-soft:#173523; --wood:#D49A62;
+  --smoke:#F07A95; --smoke-soft:#3F1D26; --haze:#9AA7AE;
+  --t0:#2E6676; --t1:#7A3F58; --t2:#76622A; --t3:#3C6B46; --t4:#7F4F2E; --t5:#3E5585; --t6:#5E4470;
+  --tile-ink:#F1F5F6; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+main{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.25;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* intro */
+.intro{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-block:36px 24px;border-bottom:1px solid var(--line)}
+.intro h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;color:var(--ink)}
+.intro h1 span{color:var(--accent)}
+.intro p{color:var(--muted);max-width:60ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:.88rem;font-weight:500;background:var(--surface);border:1px solid var(--line)}
+.chip i{font-style:normal;font-weight:700}
+.chip.l i{color:var(--ladder)} .chip.s i{color:var(--smoke)}
+
+section{padding-block:32px 8px}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.sec-head{display:flex;flex-direction:column;gap:4px;margin-bottom:18px}
+.sec-head h2{font-size:clamp(1.5rem,3.6vw,2rem)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.step-btn{display:flex;gap:10px;align-items:center;text-align:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.step-btn b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--f-display);font-size:1.1rem}
+.step-btn span{font-weight:700;line-height:1.35}
+.step-btn[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.step-btn[aria-selected="true"] b{background:var(--accent);color:var(--surface)}
+@media (max-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px clamp(16px,3vw,32px)}
+.step-panel h3{font-size:1.35rem;margin-bottom:10px}
+.step-panel p{max-width:70ch}
+.step-panel p + p,.step-panel p + ol,.step-panel ol + p,.step-panel p + ul,.step-panel ul+h4,.step-panel p+h4,.step-panel .dialogs+p{margin-top:12px}
+.step-panel h4{font-size:1.02rem;margin:18px 0 6px;font-family:var(--f-body)}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.rules li::before{content:counter(r);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg);font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.rules li.l::before{background:var(--ladder-soft);color:var(--ladder)}
+.rules li.s::before{background:var(--smoke-soft);color:var(--smoke)}
+.ticks{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.dialogs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.dialog{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.dialog h5{margin:0 0 8px;font-size:.95rem}
+.dialog p{font-size:.95rem}
+.dialog p b{color:var(--accent)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* board area */
+.play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:960px){.play{grid-template-columns:minmax(0,1fr)}}
+.board-wrap{container-type:inline-size;width:100%;max-width:680px;margin-inline:auto}
+.board{position:relative;direction:ltr;width:100%;aspect-ratio:1;max-width:100%;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;padding:3px;background:var(--ink);border-radius:14px;overflow:hidden}
+.cell{position:relative;border:0;border-radius:6px;padding:4px 5px;background:var(--c);color:var(--tile-ink);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:right;direction:rtl;overflow:hidden;min-width:0}
+.cell .n{font-family:var(--f-display);font-weight:800;font-size:clamp(.8rem,3.2cqi,1.25rem);line-height:1;direction:ltr;text-align:left}
+.cell .t{font-weight:700;font-size:clamp(.5rem,1.9cqi,.82rem);line-height:1.3;overflow:hidden;position:relative;z-index:3;background:color-mix(in srgb,var(--c) 88%,transparent);border-radius:3px;padding:1px 2px}
+.cell .n,.cell .tag{position:relative;z-index:3}
+.cell .tag{position:absolute}
+.cell .tag{position:absolute;top:4px;right:5px;font-size:clamp(.55rem,2cqi,.8rem);font-weight:700;line-height:1}
+.cell.ls .tag{color:var(--ladder)} .cell.ss .tag{color:var(--smoke)}
+.cell.empty{background:color-mix(in srgb,var(--c) 30%,var(--surface))}
+.cell.empty .n{opacity:.55}
+button.cell{cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+button.cell:hover{transform:scale(1.04);box-shadow:0 4px 14px rgb(0 0 0 / .25);z-index:3}
+button.cell.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent);z-index:4}
+button.cell.pair{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--haze);z-index:4}
+.cell.img .t::before{content:"صورة · ";opacity:.75;font-weight:500}
+.cell.finish{background:var(--smoke);color:#fff}
+.cell.finish .t{font-size:clamp(.7rem,2.6cqi,1.05rem);direction:ltr;text-align:center}
+@container (max-width:560px){
+  .board{aspect-ratio:auto;grid-template-rows:repeat(7,minmax(96px,auto));gap:2px;padding:2px}
+  .overlay{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}
+  .cell{padding:3px 3px 4px;border-radius:4px}
+  .cell .n{font-size:13px}
+  .cell .t{font-size:10px;line-height:1.3;overflow:visible}
+  .cell.img .t::before{content:none}
+  .cell.finish .t{font-size:12px}
+  .cell .tag{top:3px;right:3px;font-size:10px}
+}
+.overlay{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);pointer-events:none;z-index:2}
+.overlay g{transition:opacity .2s}
+.overlay.focus g{opacity:.25}
+.overlay.focus g.on{opacity:1}
+.board-note{font-size:.88rem;color:var(--muted);margin-top:10px;text-align:center}
+
+.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,2.5vw,26px);min-width:0;scroll-margin-top:16px}
+@media (max-width:960px){.panel{position:static}}
+.panel .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.panel .num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--c,var(--accent-soft));color:var(--tile-ink);font-family:var(--f-display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.panel h3{font-size:1.4rem}
+.kind{display:inline-block;margin-top:2px;font-size:.8rem;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.kind.l{background:var(--ladder-soft);color:var(--ladder)} .kind.s{background:var(--smoke-soft);color:var(--smoke)}
+.block{padding-block:10px;border-top:1px solid var(--line)}
+.block h4{font-size:.82rem;letter-spacing:.04em;color:var(--muted);margin:0 0 2px;font-family:var(--f-body)}
+.block.q p{font-weight:700}
+.block ul{margin:4px 0 0;padding-inline-start:20px}
+.link{margin-top:6px;border-radius:12px;padding:14px 16px;background:var(--ladder-soft)}
+.link.s{background:var(--smoke-soft)}
+.link h4{margin:0 0 6px;font-size:.85rem;font-family:var(--f-body);color:var(--ladder)}
+.link.s h4{color:var(--smoke)}
+.phrase{font-family:var(--f-display);font-size:1.2rem;font-weight:600;line-height:1.5}
+.phrase .arr{color:var(--muted);padding-inline:6px}
+.link p + p{margin-top:6px}
+.go{margin-top:10px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:7px 14px;background:var(--ladder);color:var(--surface);font-weight:700;cursor:pointer}
+.link.s .go{background:var(--smoke)}
+.empty-state{color:var(--muted)}
+.empty-state h3{color:var(--ink);margin-bottom:6px}
+.hotline{font-family:var(--f-display);font-size:2.2rem;font-weight:800;color:var(--smoke);direction:ltr;display:inline-block;letter-spacing:.04em}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main dir="rtl" lang="ar">
+  <header class="intro">
+    <div>
+      <p class="eyebrow">دليل المدرب</p>
+      <h1>سُلَّم <span>الدخان</span></h1>
+      <p>إزاي تدير جلسة اللعبة مع الأطفال، وإيه اللي تقوله لما الطفل يقف على كل مربع، وإزاي تربطه بأضرار التدخين.</p>
+    </div>
+    <div class="legend" aria-label="مفتاح اللوحة">
+      <span class="chip l"><i>▲</i> بداية سلم</span>
+      <span class="chip s"><i>▼</i> بداية دخان</span>
+      <span class="chip">مربع باهت = فاضي، يكمّل لعب</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="flow-h">
+    <div class="sec-head">
+      <p class="eyebrow">خطوات الجلسة</p>
+      <h2 id="flow-h">الجلسة بتمشي على ٤ خطوات بالترتيب</h2>
+    </div>
+    <div class="steps" role="tablist">
+      <button class="step-btn" role="tab" id="tab-1" aria-controls="step-1" aria-selected="true"><b>١</b><span>القواعد</span></button>
+      <button class="step-btn" role="tab" id="tab-2" aria-controls="step-2" aria-selected="false"><b>٢</b><span>شرح اللعبة</span></button>
+      <button class="step-btn" role="tab" id="tab-3" aria-controls="step-3" aria-selected="false"><b>٣</b><span>نلعب</span></button>
+      <button class="step-btn" role="tab" id="tab-4" aria-controls="step-4" aria-selected="false"><b>٤</b><span>استفدنا إيه؟</span></button>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-1" aria-labelledby="tab-1">
+      <h3>القواعد اللي هنمشي عليها</h3>
+      <p>نقول القواعد دي للأطفال قبل ما نبدأ، ونتأكد إن الكل فاهمها.</p>
+      <ol class="rules" style="margin-top:14px">
+        <li>من 5 ل 6 اطفال. كل طفل بياخد دوره بالترتيب.</li>
+        <li>كل لاعب يبدأ من أول اللوحة، يرمي النرد ويمشي بعدد النقط اللي طلعت.</li>
+        <li>لو وقف على مربع فيه كلام: المدرب يشرح الرسالة ويربطها بالتدخين .</li>
+        <li>لو وقف على مربع فاضي: مفيش شرح، الدور يروح للي بعده.</li>
+        <li class="l">لو وقف على أول السلم: نشرح المربع اللي واقف عليه، نطلع معاه السلم، ولما يوصل فوق نكمّل الجملة، لأن المربعين بيكمّلوا بعض.</li>
+        <li class="s">لو وقف على أول الدخان: بنفس الطريقة، نشرح مربع البداية وننزل معاه لتحت ونكمّل الجملة. ونوضح إن الاختيار الغلط بيرجّعنا لورا.</li>
+        <li>اللي يوصل لمربع ٤٩ الأول يكسب، ونختم كلنا بشرح الخط الساخن ١٦٠٢٣.</li>
+      </ol>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-2" aria-labelledby="tab-2" hidden>
+      <h3>نعرّف الأطفال باللوحة</h3>
+      <p>قبل أول رمية نوري الأطفال اللوحة ونقول لهم:</p>
+      <ul class="ticks" style="margin-top:8px">
+        <li><b>المربعات اللي فيها كلام</b> رسايل هنتعلم منها حاجة تفيدنا في حياتنا.</li>
+        <li><b>السلالم</b> اختيارات صح، بتطلعنا لقدام وتقرّبنا من الهدف.</li>
+        <li><b>الدخان</b> اختيارات غلط زي التدخين، بتنزلنا لتحت وترجّعنا لورا.</li>
+        <li><b>مربع ٤٩</b> هو النهاية، وفيه رقم بيساعد أي حد عنده مشكلة مع الإدمان.</li>
+      </ul>
+      <p>بعدها نبدأ بمربع ١ «أنت أقوى من المخدرات»، لأنه فكرة اللعبة كلها: إن كل طفل عنده القوة إنه يرفض اللي يضره. <button class="linkbtn" data-open="1">افتح شرح مربع ١</button></p>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-3" aria-labelledby="tab-3" hidden>
+      <h3>نلعب</h3>
+      <p>اضغط على أي مربع في اللوحة اللي تحت هتلاقي: الرسالة، تقولها للطفل إزاي، وسؤال للمناقشة. ولو المربع أول أو آخر سلم أو دخان هتلاقي الجملة اللي بتربط المربعين.</p>
+      <p>الأفضل ماتشرحش كأنك بتلقي محاضرة. خلي الطفل هو اللي يكتشف الرسالة، واسأله أسئلة بسيطة من حياته اليومية. أمثلة:</p>
+      <div class="dialogs">
+        <div class="dialog">
+          <h5>طفل وقف على «أقول للتدخين لا» (٤٣)</h5>
+          <p><b>المدرب:</b> لو صاحبك قالك خد جرب السيجارة دي، هتعمل إيه؟<br><b>الطفل:</b> هرفض.<br><b>المدرب:</b> طب لو قالك إنت خايف؟<br><b>الطفل:</b> هقوله أنا مش خايف، أنا بحافظ على صحتي.<br><b>المدرب:</b> برافو! الشجاعة إننا نعرف نرفض الحاجة اللي ممكن تضرنا.</p>
+        </div>
+        <div class="dialog">
+          <h5>طفل وقف على «اختار أصحابك» (٢١)</h5>
+          <p><b>المدرب:</b> لو صاحب بيشجعك على المذاكرة والرياضة، وصاحب تاني بيشجعك تعمل حاجة غلط، تختار مين؟<br><b>الطفل:</b> اللي بيشجعني على الصح.<br><b>المدرب:</b> ممتاز، لأن الصاحب الحقيقي هو اللي يساعدك تكون أحسن.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-4" aria-labelledby="tab-4" hidden>
+      <h3>نسأل: استفدتوا إيه من اللعبة؟</h3>
+      <p>بعد ما اللعب يخلص نقعد مع الأطفال ونسألهم، ونسيب كل واحد يتكلم:</p>
+      <ul class="ticks" style="margin-top:8px">
+        <li>إيه أكتر مربع فاكره؟ وليه؟</li>
+        <li>لو حد عرض عليك سيجارة، هتقوله إيه؟</li>
+        <li>إيه الفرق بين السلم والدخان في اللعبة؟ ويشبه إيه في حياتنا؟</li>
+        <li>عرفت إيه جديد عن ضرر السيجارة؟</li>
+        <li>لو عندك مشكلة، هتحكي لمين؟</li>
+      </ul>
+      <h4>الرسايل اللي لازم الطفل يخرج بيها</h4>
+      <ul class="ticks">
+        <li>أنا قوي وأقدر أقول لأ.</li>
+        <li>مش كل حاجة جديدة لازم أجربها.</li>
+        <li>أختار أصحابي بعناية.</li>
+        <li>صحتي ومستقبلي مسؤولية مني.</li>
+        <li>وقت فراغي أستغله في الرياضة والهوايات.</li>
+        <li>لو عندي مشكلة أتكلم مع شخص أثق فيه.</li>
+        <li>مش كل معلومة أسمعها صحيحة، لازم أتأكد.</li>
+        <li>الشخص المدمن محتاج علاج ومساندة، مش تنمر.</li>
+        <li>فيه مساعدة وعلاج عن طريق الخط الساخن ١٦٠٢٣.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="board-h">
+    <div class="sec-head">
+      <p class="eyebrow">اللوحة</p>
+      <h2 id="board-h">اضغط على أي مربع عشان تشوف شرحه</h2>
+    </div>
+    <div class="play">
+      <div class="board-wrap">
+        <div class="board" id="board">
+          <svg class="overlay" id="overlay" viewBox="0 0 700 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <p class="board-note">السلالم الخشب بتطلّع لفوق، والدخان الوردي بينزّل لتحت.</p>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="notes-h">
+    <div class="sec-head">
+      <p class="eyebrow">قبل ما تبدأ</p>
+      <h2 id="notes-h">ملاحظات مهمة للمدرب</h2>
+    </div>
+    <div class="notes">
+      <p class="note"><b>تجنب التخويف:</b> بلاش عبارات زي «حياتك هتنهار» أو «مستقبلك ضاع». نركز على إن الاختيارات الصحية بتحمي الجسم والمستقبل.</p>
+      <p class="note"><b>عدم لوم الشخص المدمن:</b> الإدمان مشكلة محتاجة علاج ومساندة، مش سبب للسخرية أو التنمر.</p>
+      <p class="note"><b>أمثلة من حياة الطفل:</b> المدرسة، الأصدقاء، الأسرة، الرياضة، الألعاب والهوايات.</p>
+      <p class="note"><b>عدم إحراج الأطفال:</b> مانطلبش من طفل يحكي عن تجربة شخصية أو عن مشكلة في أسرته قدام باقي الأطفال.</p>
+      <p class="note"><b>تبسيط المصطلحات:</b> أي مصطلح زي «التدخين السلبي» أو «الإدمان» نشرحه بجملة بسيطة ومثال مفهوم.</p>
+      <p class="note"><b>تشجيع المشاركة:</b> نخلي الطفل يفكر ويجاوب ويقترح حلول، بدل ما المدرب يشرح كل حاجة بنفسه.</p>
+      <p class="note">لو طفل حكى عن موقف مقلق أو ضغط بيتعرض له، اسمعه بهدوء ووجّهه يطلب مساعدة من شخص كبير يثق فيه.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const LADDERS = [[13,46],[21,35],[11,17],[15,29],[41,43]];
+const SMOKES  = [[34,19],[30,25],[48,40]];
+
+const LINKS = {
+  "13-46": {a:"العقل السليم في الجسم السليم", b:"عشان بعيد عن التدخين",
+    say:"عقلك وجسمك بيفضلوا سليمين وأقويا لأنك بعيد عن التدخين. أول ما نبعد عن السيجارة، بنطلع لقدام."},
+  "21-35": {a:"اختار صحابك", b:"عيش حياتك صح",
+    say:"لما تختار صحاب كويسين بيشجعوك على الرياضة والمذاكرة ومش بيعرضوا عليك سجاير، هتعيش حياتك صح ومبسوط."},
+  "11-17": {a:"هبعد عن التدخين", b:"صحتي أفضل",
+    say:"كل مرة نرفض فيها السيجارة، رئتنا وقلبنا وأسناننا بيفضلوا بصحة أحسن. البعد عن التدخين معناه صحة أفضل."},
+  "15-29": {a:"ممنوع التدخين", b:"اذكر ثلاث صفات إيجابية للابتعاد عن التدخين",
+    say:"بعد ما نشرح علامة منع التدخين، الطفل يطلع لمربع ٢٩ ويقول ٣ حاجات حلوة بتحصل لما نبعد عن التدخين، أو ٣ صفات في نفسه تساعده يرفض. مثلاً: نَفَسي طويل في الكورة، ريحتي حلوة، بوفّر فلوسي، أنا شجاع."},
+  "41-43": {a:"اعرف حقوقك", b:"أقول لا للتدخين",
+    say:"من حقك ترفض أي حاجة تضرك، ومن حقك تتنفس هوا نضيف. ولأنك عارف حقك، تقدر تقول للتدخين لأ بثقة."},
+  "34-19": {a:"احمي نفسك من الإدمان", b:"الإدمان بيأثر على حياتك",
+    say:"لما نرفض السجاير والمخدرات من البداية بنحمي نفسنا، لأن الإدمان ممكن يأثر على الصحة والتعليم والعلاقات بالأسرة والأصحاب. واللي عنده مشكلة مع الإدمان يقدر يطلب المساعدة ويتعالج."},
+  "30-25": {a:"لو بدايتها كانت سيجارة", b:"التدخين ممكن يسبب خسائر",
+    say:"تجربة السيجارة ممكن تكون بداية عادة ضارة، والتدخين ممكن يخلينا نخسر حاجات مهمة زي صحتنا وفلوسنا ونشاطنا. عشان كده نقول لأ من البداية."},
+  "48-40": {a:"المخدرات مش طريق للنجاح", b:"الإدمان بيأثر على تركيزك وذاكرتك",
+    say:"فيه ناس فاكرة إن السيجارة أو المخدرات بتساعد في المذاكرة، وده كلام غلط. النجاح بييجي بالمذاكرة والنوم الكويس وتنظيم الوقت، مش بحاجة ممكن تأثر على التركيز والذاكرة."}
+};
+
+const SQ = {
+  1:{t:"أنت أقوى من المخدرات", start:true,
+    msg:"الإنسان عنده قوة وقدرة إنه يرفض أي حاجة تضره.",
+    say:"أنت أقوى من أي حد يحاول يقنعك تعمل حاجة غلط، ومش لازم توافق على حاجة لمجرد إن أصحابك بيعملوها. وعشان كده هنتعلم في اللعبة دي حاجات كتير تساعدنا في حياتنا: إزاي ناخد قراراتنا، ونعرف حقوقنا وواجباتنا."},
+  3:{t:"اسمع وأنصت وتحدث",
+    msg:"التواصل الجيد بيساعدنا نفهم بعض ونعبّر عن نفسنا. والتعبير عن المشاعر وطلب المساعدة أحسن من كتمان المشكلة أو اللجوء لسلوك ضار.",
+    say:"لما حد يكلمك اسمعه كويس، ولما تكون مضايق أو عندك مشكلة اتكلم مع شخص تثق فيه بدل ما تكتم جواك. وماتلجأش لحاجة تضرك زي السيجارة عشان تنسى المشكلة.",
+    q:"لو عندك مشكلة في المدرسة، ممكن تحكي لمين؟"},
+  7:{t:"يمارس رياضتي",
+    msg:"الرياضة وسيلة صحية لاستغلال الوقت والمحافظة على الجسم.",
+    say:"بدل ما تقضي كل وقتك في حاجات مش مفيدة، العب كورة أو اجري أو مارس رياضة بتحبها. الرياضة بتقوّي جسمك وبتخليك نشيط.",
+    smoke:"الرياضة والتدخين مايتجمعوش: التدخين بيأثر على صحة الرئتين والتنفس، وده ممكن يخلي ممارسة الرياضة أصعب. عشان كده الرياضة والبعد عن التدخين بيساعدونا نحافظ على صحتنا.",
+    q:"إيه الرياضة اللي بتحب تلعبها؟"},
+  8:{t:"حب التجربة",
+    msg:"حب اكتشاف الحاجات الجديدة والتجارب المفيدة.",
+    say:"جرّب تتعلم رياضة جديدة أو ترسم أو تلعب لعبة مفيدة. بس مش كل حاجة جديدة نجربها؛ فيه تجارب ممكن تأذينا، زي تجربة السجاير أو المخدرات.",
+    q:"إيه حاجة جديدة نفسك تتعلمها؟"},
+  9:{t:"أسرتي حياتي",
+    msg:"الأسرة مصدر للحب والأمان والدعم.",
+    say:"أسرتك بتحبك وبتخاف عليك، ولما تواجهك مشكلة ماتخافش تحكي لحد كبير تثق فيه من أسرتك.",
+    smoke:"ولو حد عرض عليك سيجارة أو ضغط عليك تجربها، أسرتك أول ناس تحكيلهم.",
+    q:"مين الشخص اللي بتحس بالأمان لما تتكلم معاه؟"},
+  11:{t:"هبعد عن التدخين",
+    msg:"السيجارة فيها مواد ضارة بتأثر على صحة الإنسان.",
+    say:"السيجارة مش مجرد ورق بيتحرق؛ الدخان اللي بيطلع منها فيه مواد ضارة بتدخل الجسم وبتأثر على الرئتين والأسنان والصحة. عشان كده الأفضل نبعد عنها ونحافظ على جسمنا.",
+    q:"ليه لازم نحافظ على رئتينا ونبعد عن دخان السجائر؟"},
+  13:{t:"عقل سليم جسم سليم",
+    msg:"صحة الجسم والعقل مرتبطين ببعض.",
+    say:"لما ناكل كويس وننام كويس ونهتم بصحتنا ونبعد عن التدخين والمخدرات، بنساعد جسمنا وعقلنا يكونوا أقوى.",
+    q:"إيه الحاجات اللي نعملها عشان نحافظ على صحتنا؟"},
+  15:{t:"علامة ممنوع التدخين", short:"🚭 ممنوع التدخين",
+    msg:"العلامة معناها ممنوع التدخين، وإننا لازم نحافظ على الأماكن العامة ونحمي نفسنا والناس من الدخان.",
+    say:"نوري الطفل العلامة ونسأله: شفتها فين قبل كده؟ (المدرسة، المستشفى، المواصلات). ونقول إن العلامة دي موجودة عشان تحمي الناس من الدخان، حتى اللي مش بيدخنوا."},
+  16:{t:"اسأل واستفسر",
+    msg:"ماتصدقش أي معلومة تسمعها من غير ما تتأكد منها.",
+    say:"لو حد قالك إن التدخين مش مضر، أو إن تجربة المخدرات مرة واحدة مش هتأثر عليك، ماتصدقش الكلام ده. اسأل شخص متخصص أو شخص كبير تثق فيه.",
+    q:"لو سمعت معلومة ومش متأكد إنها صح، تعمل إيه؟"},
+  17:{t:"صحتي أفضل",
+    msg:"الحفاظ على الصحة بيخلينا نعيش بشكل أفضل.",
+    say:"لما تبعد عن السجاير والمخدرات وتهتم بأكلك ونومك وحركتك، بتدي جسمك فرصة يعيش بصحة أفضل.",
+    q:"إيه أهم حاجة ممكن تعملها النهارده عشان تحافظ على صحتك؟"},
+  18:{t:"الرياضة قوة وحياة",
+    msg:"الرياضة بتقوّي الجسم وبتنمّي الإرادة والانضباط.",
+    say:"الرياضة بتعلمنا الصبر والالتزام، وبتخلينا نستغل وقتنا في حاجة مفيدة بدل العادات الضارة زي التدخين.",
+    q:"هل الرياضة ممكن تساعدنا نكوّن صداقات جديدة ونبعد عن وقت الفراغ؟"},
+  19:{t:"الإدمان بيأثر على حياتك", img:true,
+    msg:"الإدمان ممكن يأثر على صحة الإنسان وحياته وعلاقاته بالناس.",
+    say:"لما الإنسان يواجه مشكلة مع الإدمان، ممكن يتأثر تعليمه وصحته وعلاقاته بأسرته وأصحابه، لكنه يقدر يطلب المساعدة ويتعالج ويرجع يبني حياته.",
+    q:"إيه الحاجات المهمة اللي لازم نحافظ عليها في حياتنا؟"},
+  21:{t:"اختار أصحابك",
+    msg:"الصديق ممكن يكون له تأثير إيجابي أو سلبي عليك.",
+    say:"اختار صاحبك اللي يشجعك على المذاكرة والرياضة والأخلاق الحلوة، مش اللي يضغط عليك تعمل حاجة تضرك زي السيجارة.",
+    q:"إيه الصفات اللي تحب تكون موجودة في صاحبك؟"},
+  23:{t:"فكر في خطواتك القادمة",
+    msg:"قبل ما تعمل أي حاجة، فكّر في نتيجتها.",
+    say:"قبل ما تاخد قرار، اسأل نفسك: هل الحاجة دي مفيدة ليا؟ هل ممكن تضرني؟ وإيه اللي ممكن يحصل بعدها؟",
+    q:"لو حد عرض عليك سيجارة، إيه أول حاجة لازم تفكر فيها؟"},
+  25:{t:"التدخين ممكن يسبب خسائر", img:true,
+    msg:"التدخين ممكن يضر الصحة ويأثر على حياة الإنسان.",
+    say:"التدخين ممكن يخلينا نخسر حاجات مهمة زي صحتنا وفلوسنا ونشاطنا. عشان كده نحافظ على نفسنا ونختار الطريق الصحي.",
+    q:"إيه أهم حاجة في حياتك وعايز تحافظ عليها؟"},
+  27:{t:"أنا حر في تصرفاتي",
+    msg:"من حقك تختار، لكن لازم تحترم صحة وحقوق الآخرين.",
+    say:"مش معنى إن صاحبك عمل حاجة غلط إنك تقلده. أنت تقدر تختار الصح بنفسك. وكمان لو شخص بيدخن، الدخان ممكن يضر الناس اللي حواليه حتى لو هما مش بيدخنوا، وده اسمه التدخين السلبي.",
+    q:"إزاي نحافظ على نفسنا وعلى الناس اللي حوالينا؟"},
+  29:{t:"اذكر ثلاث صفات إيجابية",
+    msg:"كل طفل عنده مميزات ونقاط قوة.",
+    say:"خلي الطفل يقول ٣ صفات حلوة في نفسه (شجاع، أمين، متعاون، مجتهد) أو ٣ حاجات حلوة بتحصل لما نبعد عن التدخين. ده بيقوّي ثقته بنفسه ويساعده يرفض ضغط الآخرين."},
+  30:{t:"لو بدايتها كانت سيجارة", img:true,
+    msg:"تجربة السيجارة ممكن تكون بداية عادة ضارة، والأفضل نرفضها من البداية.",
+    say:"ممكن حد يقولك جرب سيجارة واحدة، لكن أنت مش محتاج تجرب حاجة ممكن تضر صحتك. قول لأ من البداية وحافظ على نفسك.",
+    q:"لو حد عرض عليك سيجارة وقالك إنها مجرد تجربة، هترد عليه بإيه؟"},
+  32:{t:"وجه نصيحة لمدخن",
+    msg:"ننصح غيرنا يبعد عن التدخين ونشجعه يحافظ على صحته.",
+    say:"خلي الطفل يتخيل إن فيه شخص بيدخن، واطلب منه يوجه له نصيحة بأسلوب محترم. مثال: «حافظ على صحتك، التدخين بيضر جسمك، وتقدر تطلب المساعدة عشان تبطله». مانسخرش من الشخص المدخن ولا نلومه، لكن نشجعه يطلب المساعدة."},
+  34:{t:"احمي نفسك من الإدمان", img:true,
+    msg:"الابتعاد عن التدخين والمخدرات واختيار السلوكيات الصحية بيساعدنا نحمي نفسنا.",
+    say:"فيه اختيارات ممكن تضر صحتنا وحياتنا، زي تجربة السجائر والمخدرات. عشان كده لازم نتعلم نرفضها ونطلب المساعدة من شخص كبير نثق فيه لو تعرضنا لضغط.",
+    q:"إيه الاختيارات اللي تساعدنا نحافظ على صحتنا ومستقبلنا؟"},
+  35:{t:"عيش حياتك صح",
+    msg:"الحياة الحلوة بتكون بالصحة والنجاح والأنشطة المفيدة.",
+    say:"تقدر تستمتع بوقتك مع أصحابك، وتلعب وتضحك وتسافر وتحقق أحلامك من غير تدخين أو مخدرات.",
+    q:"إيه الحاجات اللي بتخليك مبسوط من غير ما تضر صحتك؟"},
+  36:{t:"فكر قبل ما تقرر",
+    msg:"التفكير في نتائج اختياراتنا بيساعدنا ناخد قرارات صح.",
+    say:"قبل ما تعمل أي حاجة، فكر هل هي مفيدة ليك ولا ممكن تضرك؟ ولو حد عرض عليك حاجة زي السيجارة، تقدر ترفض وتختار اللي يحافظ على صحتك.",
+    q:"ليه مهم نفكر قبل ما ناخد أي قرار؟"},
+  38:{t:"خلي حياتك مليانة حاجات مفيدة",
+    msg:"ممارسة الأنشطة المفيدة والهوايات بتساعدنا نبني حياة صحية وسعيدة.",
+    say:"بدل ما تضيع وقتك في عادات تضرك، استمتع بحياتك واتعلم رياضة جديدة أو ارسم أو اقرأ أو العب مع أصحابك. اختار الحاجات اللي تساعدك تكبر وتحقق أحلامك.",
+    q:"إيه الهواية أو النشاط اللي بتحب تعمله وعايز تتعلمه أكتر؟"},
+  40:{t:"الإدمان بيأثر على تركيزك وذاكرتك", img:true,
+    msg:"بعض المواد المخدرة ممكن تأثر على التركيز والذاكرة والتعلم.",
+    say:"عقلنا مهم جداً في التعلم وتذكر المعلومات. عشان نحافظ عليه، نهتم بالنوم والأكل الصحي والرياضة ونبعد عن التدخين والمخدرات.",
+    q:"إيه الحاجات اللي بتساعدك تركز وتفتكر دروسك؟"},
+  41:{t:"اعرف حقوقك",
+    msg:"من حق الطفل يعيش في بيئة آمنة ويحافظ على صحته، ومن حقه يرفض أي حاجة تضره.",
+    say:"من حقك تقول لأ لأي شخص يحاول يجبرك على حاجة غلط، ومن حقك تطلب المساعدة من شخص كبير تثق فيه. ومن حقك كمان تتنفس هوا نضيف من غير دخان.",
+    q:"لو حد ضغط عليك تعمل حاجة مش عايزها، تقدر تستعين بمين؟"},
+  42:{t:"أنت البطل",
+    msg:"البطل الحقيقي هو اللي يحافظ على نفسه وياخد القرار الصح.",
+    say:"البطل مش اللي يجرب السجاير عشان يثبت إنه كبير؛ البطل هو اللي يعرف يقول لأ ويحمي نفسه.",
+    q:"في رأيك، مين الشجاع: اللي يقلد أصحابه ولا اللي يرفض الغلط؟"},
+  43:{t:"أقول للتدخين لا",
+    msg:"نتعلم الرفض وماننساقش ورا ضغط الآخرين.",
+    say:"لو حد قالك جرب سيجارة، مش محتاج تبرر كتير. قول: «لأ، أنا مش عايز أضر صحتي». درّب الأطفال يقولوا جملة رفض واضحة بصوت عالي: «لأ، أنا بحافظ على صحتي»."},
+  44:{t:"خطط لمستقبلك",
+    msg:"وجود هدف في الحياة بيساعدنا ناخد قرارات صح.",
+    say:"فكّر نفسك تبقى إيه لما تكبر، واشتغل على حلمك. ماتسمحش لحاجة زي التدخين تضيّع مستقبلك.",
+    q:"نفسك تبقى إيه لما تكبر؟"},
+  46:{t:"عشان بعيد عن التدخين",
+    msg:"الوقاية بتبدأ بالابتعاد عن المواقف اللي ممكن تعرضنا للتدخين.",
+    say:"لو كنت في مكان فيه ناس بتدخن، حاول تروح لمكان فيه هواء نضيف. ولو حد عرض عليك سيجارة، ارفض واستعين بشخص كبير تثق فيه.",
+    q:"لو كنت في مكان فيه دخان سجائر، هتعمل إيه؟"},
+  48:{t:"المخدرات مش طريق للنجاح", img:true,
+    msg:"التدخين والمخدرات مش وسيلة لتحسين التركيز أو النجاح في الدراسة.",
+    say:"لو عايز تنجح وتتفوق، اهتم بمذاكرتك ونومك ونظم وقتك. ماتصدقش أي حد يقولك إن السيجارة أو المخدرات هتساعدك تركز أو تنجح.",
+    q:"إيه الطرق الصحية اللي ممكن تساعدك تركز في المذاكرة؟"},
+  49:{t:"16023", finish:true,
+    msg:"آخر مربع في اللعبة: الشخص اللي وقع في مشكلة إدمان مش حياته انتهت؛ فيه علاج ومساعدة وأمل في التعافي.",
+    say:"«تخيلوا إن فيه شخص عنده مشكلة ومش عارف يحلها لوحده، هل نقول له خلاص مفيش أمل؟ لأ طبعاً، فيه ناس متخصصة تقدر تساعده وتوفر له العلاج. في مصر فيه خط ساخن رقمه ١٦٠٢٣، تابع لصندوق مكافحة وعلاج الإدمان والتعاطي، بيساعد اللي عندهم مشكلة مع المخدرات وأسرهم يوصلوا للعلاج المناسب بسرية ومجاناً». «ولو عرفت إن فيه شخص عنده مشكلة مع المخدرات، ماتحاولش تحل المشكلة لوحدك، وماتسخرش منه. شجعه إنه يطلب المساعدة، واحكي لشخص كبير تثق فيه».",
+    points:["الإدمان مشكلة ممكن تتعالج.","الشخص المدمن محتاج مساعدة، مش سخرية أو تنمر.","طلب العلاج مش عيب ولا ضعف.","الأسرة لازم تشجع الشخص على العلاج.","فيه جهات متخصصة بتقدم المساعدة بسرية ومجاناً."]}
+};
+
+const TILE = ["--t0","--t1","--t2","--t3","--t4","--t5","--t6"];
+const linkOf = {};
+LADDERS.forEach(([a,b])=>{linkOf[a]={type:"l",role:"start",other:b,key:a+"-"+b};linkOf[b]={type:"l",role:"end",other:a,key:a+"-"+b};});
+SMOKES.forEach(([a,b])=>{linkOf[a]={type:"s",role:"start",other:b,key:a+"-"+b};linkOf[b]={type:"s",role:"end",other:a,key:a+"-"+b};});
+
+function pos(n){const r=Math.floor((n-1)/7);const i=(n-1)%7;const c=r%2===0?i:6-i;return {r,c};}
+function center(n){const {r,c}=pos(n);return [c*100+50,(6-r)*100+50];}
+const ar = n => String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+
+const board=document.getElementById("board");
+const overlay=document.getElementById("overlay");
+const panel=document.getElementById("panel");
+const cells={};
+
+for(let n=1;n<=49;n++){
+  const d=SQ[n]; const {r,c}=pos(n); const L=linkOf[n];
+  const el=document.createElement(d?"button":"div");
+  el.className="cell"+(d?"":" empty")+(d&&d.img?" img":"")+(d&&d.finish?" finish":"")+(L&&L.role==="start"?(L.type==="l"?" ls":" ss"):"");
+  el.style.gridRow=7-r; el.style.gridColumn=c+1;
+  el.style.setProperty("--c",`var(${TILE[(n*3+r)%7]})`);
+  el.innerHTML=`<span class="n">${n}</span>`+(d?`<span class="t">${d.short||d.t}</span>`:"")+(L&&L.role==="start"?`<span class="tag">${L.type==="l"?"▲":"▼"}</span>`:"");
+  if(d){el.type="button";el.setAttribute("aria-label",`مربع ${n}: ${d.t}`);el.addEventListener("click",()=>select(n,true));}
+  board.appendChild(el); cells[n]=el;
+}
+
+/* draw ladders + smoke */
+const NS="http://www.w3.org/2000/svg";
+function mk(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+LADDERS.forEach(([a,b])=>{
+  const [x1,y1]=center(a),[x2,y2]=center(b);
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy*13,py=ux*13;
+  const g=mk("g",{"data-key":a+"-"+b});
+  const style={stroke:"var(--wood)","stroke-width":6,"stroke-linecap":"round",fill:"none"};
+  g.appendChild(mk("line",{x1:x1+px,y1:y1+py,x2:x2+px,y2:y2+py,...style}));
+  g.appendChild(mk("line",{x1:x1-px,y1:y1-py,x2:x2-px,y2:y2-py,...style}));
+  for(let t=18;t<len-10;t+=26){const cx=x1+ux*t,cy=y1+uy*t;g.appendChild(mk("line",{x1:cx+px,y1:cy+py,x2:cx-px,y2:cy-py,...style,"stroke-width":4}));}
+  overlay.appendChild(g);
+});
+SMOKES.forEach(([a,b])=>{
+  const [x1,y1]=center(a),[x2,y2]=center(b);
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
+  const steps=Math.max(6,Math.round(len/38));let d=`M${x1} ${y1}`;
+  for(let i=1;i<=steps;i++){
+    const t0=(i-0.5)/steps,t1=i/steps,amp=26*(i%2?1:-1);
+    const cx=x1+dx*t0+nx*amp,cy=y1+dy*t0+ny*amp,ex=x1+dx*t1,ey=y1+dy*t1;
+    d+=` Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+  }
+  const g=mk("g",{"data-key":a+"-"+b});
+  g.appendChild(mk("path",{d,stroke:"var(--smoke)","stroke-width":16,"stroke-linecap":"round",fill:"none",opacity:.35}));
+  g.appendChild(mk("path",{d,stroke:"var(--smoke)","stroke-width":5,"stroke-linecap":"round",fill:"none","stroke-dasharray":"2 10"}));
+  g.appendChild(mk("circle",{cx:x2,cy:y2,r:9,fill:"var(--smoke)"}));
+  overlay.appendChild(g);
+});
+
+function kindLabel(n){
+  const L=linkOf[n], d=SQ[n];
+  if(d.finish) return `<span class="kind s">النهاية</span>`;
+  if(d.start) return `<span class="kind">البداية</span>`;
+  if(!L) return `<span class="kind">رسالة</span>`;
+  const t=L.type==="l"?"سلم":"دخان";
+  return `<span class="kind ${L.type}">${L.role==="start"?"بداية "+t:"نهاية "+t} · مربوط بمربع ${L.other}</span>`;
+}
+
+function render(n){
+  const d=SQ[n], L=linkOf[n];
+  panel.style.setProperty("--c",cells[n].style.getPropertyValue("--c"));
+  let h=`<div class="top"><div class="num">${n}</div><div><h3>${d.finish?"الخط الساخن":d.t}</h3>${kindLabel(n)}</div></div>`;
+  if(d.finish) h+=`<p style="margin-bottom:10px"><span class="hotline">16023</span></p>`;
+  h+=`<div class="block"><h4>الرسالة</h4><p>${d.msg}</p></div>`;
+  h+=`<div class="block"><h4>${d.finish?"نقول للأطفال":"توصيلها للطفل"}</h4><p>${d.say}</p></div>`;
+  if(d.smoke) h+=`<div class="block"><h4>الربط بالتدخين</h4><p>${d.smoke}</p></div>`;
+  if(d.points) h+=`<div class="block"><h4>الطفل يخرج بإيه</h4><ul>${d.points.map(p=>`<li>${p}</li>`).join("")}</ul></div>`;
+  if(d.q) h+=`<div class="block q"><h4>سؤال للمناقشة</h4><p>${d.q}</p></div>`;
+  if(L){
+    const k=LINKS[L.key], isL=L.type==="l";
+    const how = L.role==="start"
+      ? (isL?`اشرح المربع ده، واطلع مع الطفل السلم لمربع ${L.other} وكمّل الجملة.`:`اشرح المربع ده، وانزل مع الطفل مع الدخان لمربع ${L.other} وكمّل الجملة.`)
+      : (isL?`الطفل طالع هنا من مربع ${L.other}. كمّل الجملة اللي بدأتها هناك.`:`الطفل نازل هنا من مربع ${L.other}. كمّل الجملة اللي بدأتها هناك.`);
+    h+=`<div class="link ${L.type}"><h4>${isL?"السلم":"الدخان"}: الجملة اللي بتربط المربعين</h4>
+      <p class="phrase">${k.a}<span class="arr">←</span>${k.b}</p>
+      <p>${how}</p><p>${k.say}</p>
+      <button class="go" type="button" data-go="${L.other}">روح لمربع ${L.other} ${L.role==="start"?(isL?"▲":"▼"):"↩"}</button></div>`;
+  }
+  panel.innerHTML=h;
+}
+
+function select(n,scroll){
+  Object.values(cells).forEach(c=>c.classList.remove("sel","pair"));
+  cells[n].classList.add("sel");
+  const L=linkOf[n];
+  overlay.classList.toggle("focus",!!L);
+  overlay.querySelectorAll("g").forEach(g=>g.classList.toggle("on",!!L&&g.dataset.key===L.key));
+  if(L) cells[L.other].classList.add("pair");
+  render(n);
+  if(scroll && matchMedia("(max-width:960px)").matches) panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+}
+
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){const n=+b.dataset.go;select(n,false);cells[n].focus({preventScroll:true});}});
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{const n=+b.dataset.open;select(n,false);document.getElementById("board-h").scrollIntoView({behavior:"smooth"});}));
+
+/* tabs */
+const tabs=[...document.querySelectorAll(".step-btn")];
+function showTab(t){tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>showTab(t));t.addEventListener("keydown",e=>{
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();
+  const dir=e.key==="ArrowLeft"?1:-1;const nt=tabs[(i+dir+tabs.length)%tabs.length];showTab(nt);nt.focus();});});
+showTab(tabs[0]);
+
+/* initial state: guidance in panel */
+panel.innerHTML=`<div class="empty-state"><h3>اختار مربع</h3><p>اضغط على أي مربع ملوّن في اللوحة، وهيظهر هنا شرحه: الرسالة، تقولها للطفل إزاي، وسؤال للمناقشة. المربعات الباهتة فاضية ومالهاش شرح.</p><p style="margin-top:10px">جرّب مربع <button class="linkbtn" data-go="13">١٣</button> عشان تشوف شرح سلم، أو مربع <button class="linkbtn" data-go="34">٣٤</button> عشان تشوف شرح دخان.</p></div>`;
+</script>
+
+</body></html>
