@@ -105,7 +105,6 @@ button.cell.pair{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--haze);z-ind
 .cell.finish .t{font-size:clamp(.7rem,2.6cqi,1.05rem);direction:ltr;text-align:center}
 @container (max-width:560px){
   .board{aspect-ratio:auto;grid-template-rows:repeat(7,minmax(96px,auto));gap:2px;padding:2px}
-  .overlay{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}
   .cell{padding:3px 3px 4px;border-radius:4px}
   .cell .n{font-size:13px}
   .cell .t{font-size:10px;line-height:1.3;overflow:visible}
@@ -113,7 +112,7 @@ button.cell.pair{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--haze);z-ind
   .cell.finish .t{font-size:12px}
   .cell .tag{top:3px;right:3px;font-size:10px}
 }
-.overlay{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);pointer-events:none;z-index:2}
+.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .overlay g{transition:opacity .2s}
 .overlay.focus g{opacity:.25}
 .overlay.focus g.on{opacity:1}
@@ -158,7 +157,7 @@ button.cell.pair{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--haze);z-ind
     </div>
     <div class="legend" aria-label="مفتاح اللوحة">
       <span class="chip l"><i>▲</i> بداية سلم</span>
-      <span class="chip s"><i>▼</i> بداية دخان</span>
+      <span class="chip s"><i>▼</i> راس التعبان (بداية دخان)</span>
       <span class="chip">مربع باهت = فاضي، يكمّل لعب</span>
     </div>
   </header>
@@ -207,11 +206,11 @@ button.cell.pair{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--haze);z-ind
       <p>الأفضل ماتشرحش كأنك بتلقي محاضرة. خلي الطفل هو اللي يكتشف الرسالة، واسأله أسئلة بسيطة من حياته اليومية. أمثلة:</p>
       <div class="dialogs">
         <div class="dialog">
-          <h5>طفل وقف على «أقول للتدخين لا» (٤٣)</h5>
+          <h5>طفل وقف على «أقول لا للتدخين» (٤٣)</h5>
           <p><b>المدرب:</b> لو صاحبك قالك خد جرب السيجارة دي، هتعمل إيه؟<br><b>الطفل:</b> هرفض.<br><b>المدرب:</b> طب لو قالك إنت خايف؟<br><b>الطفل:</b> هقوله أنا مش خايف، أنا بحافظ على صحتي.<br><b>المدرب:</b> برافو! الشجاعة إننا نعرف نرفض الحاجة اللي ممكن تضرنا.</p>
         </div>
         <div class="dialog">
-          <h5>طفل وقف على «اختار أصحابك» (٢١)</h5>
+          <h5>طفل وقف على «اختار صحابك» (٢١)</h5>
           <p><b>المدرب:</b> لو صاحب بيشجعك على المذاكرة والرياضة، وصاحب تاني بيشجعك تعمل حاجة غلط، تختار مين؟<br><b>الطفل:</b> اللي بيشجعني على الصح.<br><b>المدرب:</b> ممتاز، لأن الصاحب الحقيقي هو اللي يساعدك تكون أحسن.</p>
         </div>
       </div>
@@ -250,9 +249,9 @@ button.cell.pair{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--haze);z-ind
     <div class="play">
       <div class="board-wrap">
         <div class="board" id="board">
-          <svg class="overlay" id="overlay" viewBox="0 0 700 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="overlay" id="overlay" aria-hidden="true"></svg>
         </div>
-        <p class="board-note">السلالم الخشب بتطلّع لفوق، والدخان الوردي بينزّل لتحت.</p>
+        <p class="board-note">السلم بيطلّع لفوق، والتعبان (الدخان) بينزّل من راسه لديله.</p>
       </div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
@@ -290,11 +289,11 @@ const LINKS = {
     say:"بعد ما نشرح علامة منع التدخين، الطفل يطلع لمربع ٢٩ ويقول ٣ حاجات حلوة بتحصل لما نبعد عن التدخين، أو ٣ صفات في نفسه تساعده يرفض. مثلاً: نَفَسي طويل في الكورة، ريحتي حلوة، بوفّر فلوسي، أنا شجاع."},
   "41-43": {a:"اعرف حقوقك", b:"أقول لا للتدخين",
     say:"من حقك ترفض أي حاجة تضرك، ومن حقك تتنفس هوا نضيف. ولأنك عارف حقك، تقدر تقول للتدخين لأ بثقة."},
-  "34-19": {a:"احمي نفسك من الإدمان", b:"الإدمان بيأثر على حياتك",
+  "34-19": {a:"بدايتها اخترت إدمانك", b:"نهايتها ضيعت إيمانك",
     say:"لما نرفض السجاير والمخدرات من البداية بنحمي نفسنا، لأن الإدمان ممكن يأثر على الصحة والتعليم والعلاقات بالأسرة والأصحاب. واللي عنده مشكلة مع الإدمان يقدر يطلب المساعدة ويتعالج."},
-  "30-25": {a:"لو بدايتها كانت سيجارة", b:"التدخين ممكن يسبب خسائر",
+  "30-25": {a:"لو بدايتها كانت سيجارة", b:"يبقى نهايتها أكيد خسارة",
     say:"تجربة السيجارة ممكن تكون بداية عادة ضارة، والتدخين ممكن يخلينا نخسر حاجات مهمة زي صحتنا وفلوسنا ونشاطنا. عشان كده نقول لأ من البداية."},
-  "48-40": {a:"المخدرات مش طريق للنجاح", b:"الإدمان بيأثر على تركيزك وذاكرتك",
+  "48-40": {a:"لو بالإدمان هتذاكر", b:"عمرك ما هتبقى فاكر",
     say:"فيه ناس فاكرة إن السيجارة أو المخدرات بتساعد في المذاكرة، وده كلام غلط. النجاح بييجي بالمذاكرة والنوم الكويس وتنظيم الوقت، مش بحاجة ممكن تأثر على التركيز والذاكرة."}
 };
 
@@ -302,11 +301,11 @@ const SQ = {
   1:{t:"أنت أقوى من المخدرات", start:true,
     msg:"الإنسان عنده قوة وقدرة إنه يرفض أي حاجة تضره.",
     say:"أنت أقوى من أي حد يحاول يقنعك تعمل حاجة غلط، ومش لازم توافق على حاجة لمجرد إن أصحابك بيعملوها. وعشان كده هنتعلم في اللعبة دي حاجات كتير تساعدنا في حياتنا: إزاي ناخد قراراتنا، ونعرف حقوقنا وواجباتنا."},
-  3:{t:"اسمع وأنصت وتحدث",
+  3:{t:"اسمع أنصت تحدث",
     msg:"التواصل الجيد بيساعدنا نفهم بعض ونعبّر عن نفسنا. والتعبير عن المشاعر وطلب المساعدة أحسن من كتمان المشكلة أو اللجوء لسلوك ضار.",
     say:"لما حد يكلمك اسمعه كويس، ولما تكون مضايق أو عندك مشكلة اتكلم مع شخص تثق فيه بدل ما تكتم جواك. وماتلجأش لحاجة تضرك زي السيجارة عشان تنسى المشكلة.",
     q:"لو عندك مشكلة في المدرسة، ممكن تحكي لمين؟"},
-  7:{t:"يمارس رياضتي",
+  7:{t:"بمارس رياضتي",
     msg:"الرياضة وسيلة صحية لاستغلال الوقت والمحافظة على الجسم.",
     say:"بدل ما تقضي كل وقتك في حاجات مش مفيدة، العب كورة أو اجري أو مارس رياضة بتحبها. الرياضة بتقوّي جسمك وبتخليك نشيط.",
     smoke:"الرياضة والتدخين مايتجمعوش: التدخين بيأثر على صحة الرئتين والتنفس، وده ممكن يخلي ممارسة الرياضة أصعب. عشان كده الرياضة والبعد عن التدخين بيساعدونا نحافظ على صحتنا.",
@@ -328,7 +327,7 @@ const SQ = {
     msg:"صحة الجسم والعقل مرتبطين ببعض.",
     say:"لما ناكل كويس وننام كويس ونهتم بصحتنا ونبعد عن التدخين والمخدرات، بنساعد جسمنا وعقلنا يكونوا أقوى.",
     q:"إيه الحاجات اللي نعملها عشان نحافظ على صحتنا؟"},
-  15:{t:"علامة ممنوع التدخين", short:"🚭 ممنوع التدخين",
+  15:{t:"لوجو ممنوع التدخين", short:"🚭 ممنوع التدخين",
     msg:"العلامة معناها ممنوع التدخين، وإننا لازم نحافظ على الأماكن العامة ونحمي نفسنا والناس من الدخان.",
     say:"نوري الطفل العلامة ونسأله: شفتها فين قبل كده؟ (المدرسة، المستشفى، المواصلات). ونقول إن العلامة دي موجودة عشان تحمي الناس من الدخان، حتى اللي مش بيدخنوا."},
   16:{t:"اسأل واستفسر",
@@ -343,11 +342,11 @@ const SQ = {
     msg:"الرياضة بتقوّي الجسم وبتنمّي الإرادة والانضباط.",
     say:"الرياضة بتعلمنا الصبر والالتزام، وبتخلينا نستغل وقتنا في حاجة مفيدة بدل العادات الضارة زي التدخين.",
     q:"هل الرياضة ممكن تساعدنا نكوّن صداقات جديدة ونبعد عن وقت الفراغ؟"},
-  19:{t:"الإدمان بيأثر على حياتك", img:true,
+  19:{t:"نهايتها ضيعت إيمانك", img:true,
     msg:"الإدمان ممكن يأثر على صحة الإنسان وحياته وعلاقاته بالناس.",
     say:"لما الإنسان يواجه مشكلة مع الإدمان، ممكن يتأثر تعليمه وصحته وعلاقاته بأسرته وأصحابه، لكنه يقدر يطلب المساعدة ويتعالج ويرجع يبني حياته.",
     q:"إيه الحاجات المهمة اللي لازم نحافظ عليها في حياتنا؟"},
-  21:{t:"اختار أصحابك",
+  21:{t:"اختار صحابك",
     msg:"الصديق ممكن يكون له تأثير إيجابي أو سلبي عليك.",
     say:"اختار صاحبك اللي يشجعك على المذاكرة والرياضة والأخلاق الحلوة، مش اللي يضغط عليك تعمل حاجة تضرك زي السيجارة.",
     q:"إيه الصفات اللي تحب تكون موجودة في صاحبك؟"},
@@ -355,7 +354,7 @@ const SQ = {
     msg:"قبل ما تعمل أي حاجة، فكّر في نتيجتها.",
     say:"قبل ما تاخد قرار، اسأل نفسك: هل الحاجة دي مفيدة ليا؟ هل ممكن تضرني؟ وإيه اللي ممكن يحصل بعدها؟",
     q:"لو حد عرض عليك سيجارة، إيه أول حاجة لازم تفكر فيها؟"},
-  25:{t:"التدخين ممكن يسبب خسائر", img:true,
+  25:{t:"يبقى نهايتها أكيد خسارة", img:true,
     msg:"التدخين ممكن يضر الصحة ويأثر على حياة الإنسان.",
     say:"التدخين ممكن يخلينا نخسر حاجات مهمة زي صحتنا وفلوسنا ونشاطنا. عشان كده نحافظ على نفسنا ونختار الطريق الصحي.",
     q:"إيه أهم حاجة في حياتك وعايز تحافظ عليها؟"},
@@ -373,7 +372,7 @@ const SQ = {
   32:{t:"وجه نصيحة لمدخن",
     msg:"ننصح غيرنا يبعد عن التدخين ونشجعه يحافظ على صحته.",
     say:"خلي الطفل يتخيل إن فيه شخص بيدخن، واطلب منه يوجه له نصيحة بأسلوب محترم. مثال: «حافظ على صحتك، التدخين بيضر جسمك، وتقدر تطلب المساعدة عشان تبطله». مانسخرش من الشخص المدخن ولا نلومه، لكن نشجعه يطلب المساعدة."},
-  34:{t:"احمي نفسك من الإدمان", img:true,
+  34:{t:"بدايتها اخترت إدمانك", img:true,
     msg:"الابتعاد عن التدخين والمخدرات واختيار السلوكيات الصحية بيساعدنا نحمي نفسنا.",
     say:"فيه اختيارات ممكن تضر صحتنا وحياتنا، زي تجربة السجائر والمخدرات. عشان كده لازم نتعلم نرفضها ونطلب المساعدة من شخص كبير نثق فيه لو تعرضنا لضغط.",
     q:"إيه الاختيارات اللي تساعدنا نحافظ على صحتنا ومستقبلنا؟"},
@@ -381,15 +380,15 @@ const SQ = {
     msg:"الحياة الحلوة بتكون بالصحة والنجاح والأنشطة المفيدة.",
     say:"تقدر تستمتع بوقتك مع أصحابك، وتلعب وتضحك وتسافر وتحقق أحلامك من غير تدخين أو مخدرات.",
     q:"إيه الحاجات اللي بتخليك مبسوط من غير ما تضر صحتك؟"},
-  36:{t:"فكر قبل ما تقرر",
+  36:{t:"قبل حياتك ما تنهار بإيدك تاخد القرار",
     msg:"التفكير في نتائج اختياراتنا بيساعدنا ناخد قرارات صح.",
     say:"قبل ما تعمل أي حاجة، فكر هل هي مفيدة ليك ولا ممكن تضرك؟ ولو حد عرض عليك حاجة زي السيجارة، تقدر ترفض وتختار اللي يحافظ على صحتك.",
     q:"ليه مهم نفكر قبل ما ناخد أي قرار؟"},
-  38:{t:"خلي حياتك مليانة حاجات مفيدة",
-    msg:"ممارسة الأنشطة المفيدة والهوايات بتساعدنا نبني حياة صحية وسعيدة.",
+  38:{t:"أدمن حياتك",
+    msg:"يعني خلي حياتك مليانة حاجات مفيدة. ممارسة الأنشطة المفيدة والهوايات بتساعدنا نبني حياة صحية وسعيدة.",
     say:"بدل ما تضيع وقتك في عادات تضرك، استمتع بحياتك واتعلم رياضة جديدة أو ارسم أو اقرأ أو العب مع أصحابك. اختار الحاجات اللي تساعدك تكبر وتحقق أحلامك.",
     q:"إيه الهواية أو النشاط اللي بتحب تعمله وعايز تتعلمه أكتر؟"},
-  40:{t:"الإدمان بيأثر على تركيزك وذاكرتك", img:true,
+  40:{t:"عمرك ما هتبقى فاكر", img:true,
     msg:"بعض المواد المخدرة ممكن تأثر على التركيز والذاكرة والتعلم.",
     say:"عقلنا مهم جداً في التعلم وتذكر المعلومات. عشان نحافظ عليه، نهتم بالنوم والأكل الصحي والرياضة ونبعد عن التدخين والمخدرات.",
     q:"إيه الحاجات اللي بتساعدك تركز وتفتكر دروسك؟"},
@@ -401,7 +400,7 @@ const SQ = {
     msg:"البطل الحقيقي هو اللي يحافظ على نفسه وياخد القرار الصح.",
     say:"البطل مش اللي يجرب السجاير عشان يثبت إنه كبير؛ البطل هو اللي يعرف يقول لأ ويحمي نفسه.",
     q:"في رأيك، مين الشجاع: اللي يقلد أصحابه ولا اللي يرفض الغلط؟"},
-  43:{t:"أقول للتدخين لا",
+  43:{t:"أقول لا للتدخين",
     msg:"نتعلم الرفض وماننساقش ورا ضغط الآخرين.",
     say:"لو حد قالك جرب سيجارة، مش محتاج تبرر كتير. قول: «لأ، أنا مش عايز أضر صحتي». درّب الأطفال يقولوا جملة رفض واضحة بصوت عالي: «لأ، أنا بحافظ على صحتي»."},
   44:{t:"خطط لمستقبلك",
@@ -412,7 +411,7 @@ const SQ = {
     msg:"الوقاية بتبدأ بالابتعاد عن المواقف اللي ممكن تعرضنا للتدخين.",
     say:"لو كنت في مكان فيه ناس بتدخن، حاول تروح لمكان فيه هواء نضيف. ولو حد عرض عليك سيجارة، ارفض واستعين بشخص كبير تثق فيه.",
     q:"لو كنت في مكان فيه دخان سجائر، هتعمل إيه؟"},
-  48:{t:"المخدرات مش طريق للنجاح", img:true,
+  48:{t:"لو بالإدمان هتذاكر", img:true,
     msg:"التدخين والمخدرات مش وسيلة لتحسين التركيز أو النجاح في الدراسة.",
     say:"لو عايز تنجح وتتفوق، اهتم بمذاكرتك ونومك ونظم وقتك. ماتصدقش أي حد يقولك إن السيجارة أو المخدرات هتساعدك تركز أو تنجح.",
     q:"إيه الطرق الصحية اللي ممكن تساعدك تركز في المذاكرة؟"},
@@ -447,34 +446,58 @@ for(let n=1;n<=49;n++){
   board.appendChild(el); cells[n]=el;
 }
 
-/* draw ladders + smoke */
+/* draw ladders + snakes in real pixel coordinates, redrawn on resize */
 const NS="http://www.w3.org/2000/svg";
-function mk(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
-LADDERS.forEach(([a,b])=>{
-  const [x1,y1]=center(a),[x2,y2]=center(b);
-  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy*13,py=ux*13;
-  const g=mk("g",{"data-key":a+"-"+b});
-  const style={stroke:"var(--wood)","stroke-width":6,"stroke-linecap":"round",fill:"none"};
-  g.appendChild(mk("line",{x1:x1+px,y1:y1+py,x2:x2+px,y2:y2+py,...style}));
-  g.appendChild(mk("line",{x1:x1-px,y1:y1-py,x2:x2-px,y2:y2-py,...style}));
-  for(let t=18;t<len-10;t+=26){const cx=x1+ux*t,cy=y1+uy*t;g.appendChild(mk("line",{x1:cx+px,y1:cy+py,x2:cx-px,y2:cy-py,...style,"stroke-width":4}));}
-  overlay.appendChild(g);
-});
-SMOKES.forEach(([a,b])=>{
-  const [x1,y1]=center(a),[x2,y2]=center(b);
-  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
-  const steps=Math.max(6,Math.round(len/38));let d=`M${x1} ${y1}`;
-  for(let i=1;i<=steps;i++){
-    const t0=(i-0.5)/steps,t1=i/steps,amp=26*(i%2?1:-1);
-    const cx=x1+dx*t0+nx*amp,cy=y1+dy*t0+ny*amp,ex=x1+dx*t1,ey=y1+dy*t1;
-    d+=` Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-  }
-  const g=mk("g",{"data-key":a+"-"+b});
-  g.appendChild(mk("path",{d,stroke:"var(--smoke)","stroke-width":16,"stroke-linecap":"round",fill:"none",opacity:.35}));
-  g.appendChild(mk("path",{d,stroke:"var(--smoke)","stroke-width":5,"stroke-linecap":"round",fill:"none","stroke-dasharray":"2 10"}));
-  g.appendChild(mk("circle",{cx:x2,cy:y2,r:9,fill:"var(--smoke)"}));
-  overlay.appendChild(g);
-});
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function cc(n){const b=board.getBoundingClientRect(),r=cells[n].getBoundingClientRect();return [r.left-b.left+r.width/2,r.top-b.top+r.height/2,r.width,r.height];}
+function drawLadder(a,b,u){
+  const [x1,y1]=cc(a),[x2,y2]=cc(b);
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,hw=u*.15,px=-uy*hw,py=ux*hw;
+  // extend a bit beyond centers
+  const e=u*.18,sx=x1-ux*e,sy=y1-uy*e,ex=x2+ux*e,ey=y2+uy*e;
+  const g=mk("g",{"data-key":a+"-"+b,class:"ladder"},overlay);
+  const rail=u*.075, rung=u*.055;
+  const lines=[];
+  const step=u*.26;
+  for(let t=step*.6;t<len+e*2-step*.3;t+=step){const cx=sx+ux*t,cy=sy+uy*t;lines.push([cx+px,cy+py,cx-px,cy-py,rung]);}
+  lines.push([sx+px,sy+py,ex+px,ey+py,rail],[sx-px,sy-py,ex-px,ey-py,rail]);
+  // outline pass, then wood pass, then highlight
+  lines.forEach(([a1,b1,a2,b2,w])=>mk("line",{x1:a1,y1:b1,x2:a2,y2:b2,stroke:"var(--ink)","stroke-width":w+u*.04,"stroke-linecap":"round",opacity:.75},g));
+  lines.forEach(([a1,b1,a2,b2,w])=>mk("line",{x1:a1,y1:b1,x2:a2,y2:b2,stroke:"var(--wood)","stroke-width":w,"stroke-linecap":"round"},g));
+  lines.slice(-2).forEach(([a1,b1,a2,b2,w])=>mk("line",{x1:a1,y1:b1,x2:a2,y2:b2,stroke:"#fff","stroke-width":w*.28,"stroke-linecap":"round",opacity:.35},g));
+}
+function drawSnake(a,b,u){
+  const [x1,y1]=cc(a),[x2,y2]=cc(b);
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+  const waves=Math.max(1.5,Math.round(len/(u*1.15))+.5),amp=u*.32,N=90;
+  const P=[];
+  for(let i=0;i<=N;i++){const t=i/N,env=Math.sin(Math.PI*Math.min(1,t*1.15)) ,o=amp*Math.sin(t*Math.PI*waves)*(.35+.65*env);P.push([x1+dx*t+nx*o,y1+dy*t+ny*o]);}
+  const W=t=>u*(.2-.16*t);
+  const L=[],R=[];
+  P.forEach((p,i)=>{const q=P[Math.min(N,i+1)],o=P[Math.max(0,i-1)];let tx=q[0]-o[0],ty=q[1]-o[1];const m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;const w=W(i/N)/2;L.push([p[0]-ty*w,p[1]+tx*w]);R.push([p[0]+ty*w,p[1]-tx*w]);});
+  const pts=L.concat(R.reverse()).map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  const g=mk("g",{"data-key":a+"-"+b,class:"snake"},overlay);
+  mk("polygon",{points:pts,fill:"var(--smoke)",stroke:"var(--ink)","stroke-width":u*.03,"stroke-linejoin":"round"},g);
+  // spine pattern
+  mk("polyline",{points:P.slice(6,N-4).map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "),fill:"none",stroke:"var(--smoke-soft)","stroke-width":u*.045,"stroke-linecap":"round","stroke-dasharray":`${u*.05} ${u*.11}`},g);
+  // head at start
+  const [hx,hy]=P[0],[qx,qy]=P[3];let tx=hx-qx,ty=hy-qy;const m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;
+  const hr=u*.15,cx=hx+tx*hr*.35,cy=hy+ty*hr*.35,ang=Math.atan2(ty,tx)*180/Math.PI;
+  mk("path",{d:`M${cx+tx*hr*1.1} ${cy+ty*hr*1.1} l${tx*hr*.6-ty*hr*.25} ${ty*hr*.6+tx*hr*.25} M${cx+tx*hr*1.1} ${cy+ty*hr*1.1} l${tx*hr*.6+ty*hr*.25} ${ty*hr*.6-tx*hr*.25} M${cx+tx*hr*.8} ${cy+ty*hr*.8} L${cx+tx*hr*1.1} ${cy+ty*hr*1.1}`,stroke:"var(--smoke)","stroke-width":u*.025,"stroke-linecap":"round",fill:"none"},g);
+  mk("ellipse",{cx,cy,rx:hr*1.05,ry:hr*.8,transform:`rotate(${ang} ${cx} ${cy})`,fill:"var(--smoke)",stroke:"var(--ink)","stroke-width":u*.03},g);
+  [1,-1].forEach(s=>{const ex=cx+tx*hr*.3-ty*hr*.42*s,ey=cy+ty*hr*.3+tx*hr*.42*s;mk("circle",{cx:ex,cy:ey,r:hr*.24,fill:"#fff"},g);mk("circle",{cx:ex+tx*hr*.07,cy:ey+ty*hr*.07,r:hr*.12,fill:"#1C2830"},g);});
+}
+function drawAll(){
+  overlay.innerHTML="";
+  const b=board.getBoundingClientRect();overlay.setAttribute("viewBox",`0 0 ${b.width} ${b.height}`);
+  const u=cells[1].getBoundingClientRect().width;
+  LADDERS.forEach(([a,c])=>drawLadder(a,c,u));
+  SMOKES.forEach(([a,c])=>drawSnake(a,c,u));
+  const sel=board.querySelector(".cell.sel");if(sel){const L=linkOf[+sel.querySelector(".n").textContent];overlay.querySelectorAll("g").forEach(g=>g.classList.toggle("on",!!L&&g.dataset.key===L.key));}
+}
+drawAll();
+if(window.ResizeObserver) new ResizeObserver(()=>drawAll()).observe(board); else addEventListener("resize",drawAll);
+if(document.fonts) document.fonts.ready.then(drawAll);
 
 function kindLabel(n){
   const L=linkOf[n], d=SQ[n];
@@ -533,5 +556,6 @@ showTab(tabs[0]);
 /* initial state: guidance in panel */
 panel.innerHTML=`<div class="empty-state"><h3>اختار مربع</h3><p>اضغط على أي مربع ملوّن في اللوحة، وهيظهر هنا شرحه: الرسالة، تقولها للطفل إزاي، وسؤال للمناقشة. المربعات الباهتة فاضية ومالهاش شرح.</p><p style="margin-top:10px">جرّب مربع <button class="linkbtn" data-go="13">١٣</button> عشان تشوف شرح سلم، أو مربع <button class="linkbtn" data-go="34">٣٤</button> عشان تشوف شرح دخان.</p></div>`;
 </script>
+
 
 </body></html>
