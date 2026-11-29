@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مربع الأمان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="topnav" aria-label="القائمة">
+  <div class="topnav-in">
+    <a class="brand" href="index.html">ألعاب التوعية</a>
+    <div class="navlinks">
+      <a href="sullam.html">السلم والدخان</a>
+      <a href="safety.html" aria-current="page">مربع الأمان</a>
+    </div>
+  </div>
+</nav>
+<main dir="rtl" lang="ar">
+  <header class="intro">
+    <div>
+      <h1>مربع <span>الأمان</span></h1>
+      <p>لعبة حركة بتعلّم الأطفال إن لما يكون فيه حد بيدخن جنبهم، الصح إنهم يبعدوا عن الدخان. الفكرة كلها عن التدخين السلبي.</p>
+    </div>
+    <div class="legend-wrap">
+      <div class="legend-photos">
+        <img src="Images/Place_Logo.jpeg" alt="حدائق أكتوبر">
+        <img src="Images/Org_Logo.jpeg" alt="صندوق مكافحة وعلاج الإدمان والتعاطي">
+      </div>
+      <div class="legend" aria-label="مين بيلعب">
+        <span class="chip">٤ أطفال</span>
+        <span class="chip s"><i>●</i> واحد بيمثل السيجارة</span>
+        <span class="chip">منادي برا المربعات بيقول «GO»</span>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="flow-h">
+    <div class="sec-head">
+      <p class="eyebrow">خطوات اللعبة</p>
+      <h2 id="flow-h">اللعبة بتمشي على ٤ خطوات بالترتيب</h2>
+    </div>
+    <div class="steps" role="tablist">
+      <button class="step-btn" role="tab" id="tab-1" aria-controls="step-1" aria-selected="true"><b>١</b><span>القواعد</span></button>
+      <button class="step-btn" role="tab" id="tab-2" aria-controls="step-2" aria-selected="false"><b>٢</b><span>شرح اللعبة</span></button>
+      <button class="step-btn" role="tab" id="tab-3" aria-controls="step-3" aria-selected="false"><b>٣</b><span>نلعب</span></button>
+      <button class="step-btn" role="tab" id="tab-4" aria-controls="step-4" aria-selected="false"><b>٤</b><span>استفدنا إيه؟</span></button>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-1" aria-labelledby="tab-1">
+      <h3>القواعد اللي هنمشي عليها</h3>
+      <p>نجهّز المكان ونقول القواعد للأطفال قبل ما نبدأ.</p>
+      <h4>هنحتاج إيه؟</h4>
+      <ul class="ticks">
+        <li>٩ مربعات مرسومة على الأرض بالطباشير أو بشريط لاصق، ٣ صفوف × ٣ مربعات زي لوحة XO. كل مربع واسع كفاية إن طفل يقف فيه براحته.</li>
+        <li>٤ أطفال، وشخص بيمثل دور السيجارة (شخص من التيم)، و شخص تاني من التيم واقف برا المربعات .</li>
+      </ul>
+      <h4>القواعد</h4>
+      <ol class="rules">
+        <li>السيجارة تختار أي مربع وتقف فيه، وكل طفل يقف في مربع من الباقيين.</li>
+        <li>الشخص الي واقف برا يقول «GO»، ومع كل «GO» كل طفل لازم يتحرك لمربع تاني غير اللي واقف فيه.</li>
+        <li class="s">السيجارة حرة: يا تفضل مكانها، يا تتحرك لمربع تاني في نفس اللحظة مع الأطفال.</li>
+        <li class="s">لو طفل وقف في نفس المربع اللي فيه السيجارة، يبقى «اتعرض للدخان» ويخرج من اللعبة.</li>
+        <li>اللي يفضل مكانه ومايتحركش بعد «GO» يخرج هو كمان.</li>
+        <li class="l">نكمّل لحد ما يفضل طفل واحد بس، وهو اللي يكسب.</li>
+        <li>بنتحرك بالمشي أو بنطّة خفيفة. مفيش جري ولا زق، وكل واحد يخلي باله من اللي جنبه.</li>
+      </ol>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-2" aria-labelledby="tab-2" hidden>
+      <h3>السيجارة تشرح الفكرة</h3>
+      <p>قبل ما اللعبة تبدأ، الشخص اللي بيمثل السيجارة يقعد مع الأطفال ويفتح معاهم الكلام:</p>
+      <div class="dialogs">
+        <div class="dialog">
+          <h5>الحوار</h5>
+          <p><b>السيجارة:</b> أنا النهارده السيجارة. لو إنتو قاعدين جنب حد بيشرب سجاير، المفروض تعملوا إيه؟<br><b>الأطفال:</b> نبعد!<br><b>السيجارة:</b> صح جداً. ليه؟<br><b>الأطفال:</b> عشان الدخان بيضر.<br><b>السيجارة:</b> بالظبط. الدخان اللي بيطلع مني بيضر اللي حواليا كمان، حتى لو هما مش بيدخنوا. وده اسمه التدخين السلبي.</p>
+        </div>
+        <div class="dialog">
+          <h5>بعدها نشرح اللعب</h5>
+          <p>«دي ٩ مربعات. أنا هقف في مربع، وكل واحد فيكم يقف في مربع. لما تسمعوا <b>GO</b> كل واحد يتحرك لمربع تاني، وأنا كمان ممكن أتحرك. اللي ييجي في المربع اللي أنا فيه يبقى قرّب من الدخان ويخرج. عايزين تفضلوا بعاد عني لآخر اللعبة!»</p>
+        </div>
+      </div>
+      <p>التدخين السلبي بجملة بسيطة للأطفال: <b>الدخان بيضر أي حد بيشمّه، مش بس اللي ماسك السيجارة.</b></p>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-3" aria-labelledby="tab-3" hidden>
+      <h3>نلعب</h3>
+      <p>الأطفال والسيجارة ياخدوا أماكنهم، والشخص الي واقف برا يقول يبدأ يقول «GO». ممكن تجرب شكل اللعبة في المحاكاة اللي تحت قبل ما تلعبها مع الأطفال.</p>
+      <h4>لما طفل يخرج</h4>
+      <p>السيجارة تسأله: «كان المفروض تعمل إيه لما لقيت نفسك جنبي؟» والطفل يرد: «أبعد». بعدها يقف جنب الشخص الي واقف برا ويساعده يقول «GO» مع الجولات الجاية، عشان يفضل مشارك ومايزعلش.</p>
+      <h4>لما يفضل طفل واحد</h4>
+      <p>نصقّف له كلنا ونقول: «هو كسب عشان فضل بعيد عن الدخان طول اللعبة».</p>
+    </div>
+
+    <div class="step-panel" role="tabpanel" id="step-4" aria-labelledby="tab-4" hidden>
+      <h3>نسأل: استفدتوا إيه من اللعبة؟</h3>
+      <p>بعد ما اللعب يخلص نقعد مع الأطفال ونسألهم، ونسيب كل واحد يتكلم:</p>
+      <ul class="ticks" style="margin-top:8px">
+        <li>لما السيجارة كانت قريبة منك، كنت بتفكر في إيه؟</li>
+        <li>ليه كان لازم نبعد عنها؟</li>
+        <li>مين يقدر يقول لنا يعني إيه تدخين سلبي؟</li>
+        <li>لو حد بيدخن جنبك في الشارع أو في مكان مقفول، هتعمل إيه؟</li>
+      </ul>
+      <h4>الرسايل اللي لازم الطفل يخرج بيها</h4>
+      <ul class="ticks">
+        <li>الدخان بيضر اللي حوالين المدخن، مش المدخن بس.</li>
+        <li>لما ألاقي حد بيدخن جنبي، أبعد بهدوء وأدب وأروح مكان هواه نضيف.</li>
+        <li>لو مش قادر أبعد، أقول لشخص كبير أثق فيه.</li>
+        <li>مانتريقش على حد بيدخن، ممكن ننصحه بأدب.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sim-h">
+    <div class="sec-head">
+      <p class="eyebrow">شكل اللعبة على الأرض</p>
+      <h2 id="sim-h">جرّب: دوس «GO» وشوف مين يفضل بعيد عن الدخان</h2>
+    </div>
+    <div class="play">
+      <div class="ground-wrap">
+        <div class="ground" id="ground" aria-label="المربعات التسعة"></div>
+        <p class="board-note">كل «GO» الأطفال بيتحركوا لمربع تاني، والسيجارة يا تفضل يا تتحرك. المربع اللي فيه دخان هو مكان السيجارة.</p>
+      </div>
+      <aside class="panel sim-panel" aria-live="polite">
+        <div class="sim-top">
+          <div><p class="eyebrow">الجولة</p><p class="round" id="round">٠</p></div>
+          <div class="sim-btns">
+            <button class="go-big" id="go" type="button">GO</button>
+            <button class="reset" id="reset" type="button">ابدأ من جديد</button>
+          </div>
+        </div>
+        <div class="block"><h4>إيه اللي حصل</h4><p id="status"></p></div>
+        <div class="block"><h4>لسه في اللعبة</h4><div class="kids-list" id="inList"></div></div>
+        <div class="block"><h4>خرجوا (بيساعدوا المنادي)</h4><div class="kids-list" id="outList"></div></div>
+      </aside>
+    </div>
+  </section>
+
+
+</main>
+
+<script src="safety.js"></script>
+</body>
+</html>
